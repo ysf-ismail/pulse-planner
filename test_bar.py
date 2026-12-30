@@ -75,6 +75,14 @@ class Reading(Door):
         for private in ("Example supplement", "A quiet morning", "late snacks", "Example book"):
             self.assertNotIn(private, json.dumps(got))
 
+    def test_it_says_how_prayer_times_are_worked_out(self):
+        kept = dict(server.STORE.plan["settings"])
+        self.addCleanup(server.STORE.plan.__setitem__, "settings", kept)
+        server.STORE.plan["settings"] = dict(kept, pray_method="isna", show_prayers=False, name="Sam")
+        got = self.call()[1]["plan"]["settings"]
+        self.assertEqual((got["pray_method"], got["show_prayers"]), ("isna", False))
+        self.assertNotIn("name", got)
+
     def test_only_the_bar_may_write(self):
         today = dt.date.today().isoformat()
         one = [{"kind": "prayer", "id": "asr", "date": today, "on": True}]

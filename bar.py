@@ -39,7 +39,7 @@ def view(plan):
     return {"tasks": plan.get("tasks") or [],
             "study": {k: study.get(k) or e for k, e in (("subjects", {}), ("blocks", []), ("done", {}))},
             "prayers": {d: ticked[d] for d in keys if d in ticked},
-            "settings": {k: settings[k] for k in ("lat", "lon") if k in settings}}
+            "settings": {k: settings[k] for k in ("lat", "lon", "pray_method", "show_prayers") if k in settings}}
 
 
 def _happens(task, iso):

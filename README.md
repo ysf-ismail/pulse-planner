@@ -60,7 +60,7 @@ On a Mac there is no "keep it on": start Pulse yourself after you sign in or if 
 
 ## A bar or another program on your laptop
 
-A small program on the same laptop, such as a desktop bar, can show your day at `http://localhost:4870/api/bar`, and tick or change it. It gives the tasks, the study plan, the prayer ticks and your latitude and longitude, and nothing about your body, notes or money.
+A small program on the same laptop, such as a desktop bar, can show your day at `http://localhost:4870/api/bar`, and tick or change it. It gives the tasks, the study plan, the prayer ticks, your latitude and longitude and how prayer times are worked out, and nothing about your body, notes or money.
 
 - **Read:** `GET /api/bar`. The answer has `today`, `day_start`, `rev` and `plan`. Add `?since=<rev>&wait=<seconds>` (up to 25) and the answer is held until something changes.
 - **Write:** `POST /api/bar` with the header `X-Smooth: 1` and `{"changes": [...]}`, 1 to 10 changes, all saved or none.
