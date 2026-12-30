@@ -1,0 +1,12 @@
+# your own data and keys never go online
+data/
+.env
+*.env
+client_secret*.json
+google-*.json
+*.log
+# made by the computer
+__pycache__/
+*.pyc
+*.exe
+.DS_Store

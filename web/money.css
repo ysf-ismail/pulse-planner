@@ -1,0 +1,61 @@
+/* The Money page in Pulse's flat green look. money.html is made by another project, so nothing in it is rewritten:
+   it only needs this one line in its head, after its own style block: <link rel="stylesheet" href="money.css">
+   The colours are the ones in theme.css, written again because this is a page of its own. */
+:root {
+  --pg: #0c1411; --p: #4ade80; --card: #131e1a; --raise: #1b2924; --edge: #5f786e; --on: #06200f;
+  --bg: var(--pg); --bg-hi: var(--pg);
+  --surface: var(--card); --surface-2: var(--raise); --panel: var(--card); --field: var(--pg); --sunk: var(--pg); --hover: var(--raise); --sel: var(--raise); --solid: var(--card);
+  --ink: #ebf3ef; --ink-2: #d3e0da; --muted: #a3b6ad; --line: #263630; --line-2: #3a4f47; --line-soft: #1f2d28; --field-line: var(--edge);
+  --gold: var(--p); --gold-soft: rgb(74 222 128 / .14); --foil: linear-gradient(var(--p), var(--p)); --foil-chip: linear-gradient(var(--p), var(--p)); --focus: var(--p); --track: var(--line); --edge-hi: transparent; --pace: var(--ink);
+  --today-hi: var(--p); --today-lo: var(--p); --today-edge: var(--p); --bar-a: #2f5443; --bar-b: #3f7458; --bar-c: #376349; --bar-d: #27453a; --engrave: transparent; --axis: var(--edge); --grid: var(--line); --rule: var(--edge);
+  --metal: var(--p); --metal-ink: var(--on); --metal-rim: none; --metal-drop: 0 0 0 transparent; --metal-press: none; --press: none; --shadow: none;
+  --card-ink: #ebf3ef; --card-ink-2: #a3b6ad; --card-line: var(--line); --card-glow: none; --num-fill: linear-gradient(#ebf3ef, #ebf3ef); --num-emboss: none; --emboss-txt: none; --pill-bg: var(--raise);
+  --toast-bg: #ebf3ef; --toast-ink: var(--pg); --toast-line: transparent; --toast-btn: var(--pg); --toast-btn-ink: #ebf3ef; --tip-bg: #ebf3ef; --tip-ink: var(--pg); --tip-muted: #2f443b; --tip-line: transparent;
+  --crit-text: #ff9582; --delta-up: #ff9582; --delta-down: #4ade80; --in-ink: #4ade80; --heat: var(--p); --heat-ink: var(--on); --row-edit: var(--raise);
+  color-scheme: dark;
+}
+html, body { background: var(--pg); }
+body { font-size: 15px; }
+
+/* flat cards, the same as every other page */
+.metal-card, .details, .slip, .panel, .ledger, .foot, .month-nav, .lock-card, .notice { border: 1px solid var(--line); background: var(--card); box-shadow: none; }
+.slip, .panel, .ledger, .foot, .metal-card, .details { border-radius: 14px; } .details { padding: 20px; align-content: space-between; }
+.slip::before, .panel::before, .ledger::before, .lock-card::before, .foot::before, .foot::after, .guilloche, .glare, .metal-card::before, .metal-card::after, .btn-primary::after, .fab::after, .barcode, .card-stage::before { display: none; }
+.slip.is-edit { border: 2px solid var(--p); }
+
+/* the month and the card at the top */
+.month-nav .icon-btn { background: var(--raise); }
+.sum-grid { align-items: stretch; gap: 12px; } .card { aspect-ratio: auto; height: 100%; min-height: 210px; padding: 22px 24px; transform: none; grid-template-rows: 1fr auto; } .card-body { grid-row: 1; } .card-foot { grid-row: 2; } .card .card-top { display: none; } .hero { --hero-fs: min(26cqi, calc(88cqi / (var(--len, 6) * .7 + .15))); margin-top: 14px; } .hero-cur { border-radius: 8px; padding: 4px 10px; font-size: 13px; } .hero-label { font-size: 14px; } .cm-k { font-size: 13px; } .cm-v { font-size: 16px; font-weight: 600; } .hero-ar { font-size: 20px; }
+.hero-label, .cm-k, .cm-v, .label, .stat-label, .dh-mo, .day-head .rel, .cal-head span, .rc-card h2, .rc-sec h3, .se-mono, .fl-k, .row-meta .tag, .ex, .cur, .hero-cur { text-transform: none; letter-spacing: 0; }
+.label { font-size: 14px; color: var(--muted); } .stat-label, .cal-head span, .dh-mo, .day-head .rel, .se-mono { font-size: 13px; }
+.stats { background: var(--pg); box-shadow: none; } .meter { height: 8px; box-shadow: none; } .meter-fill { box-shadow: none; } .meter-pace { box-shadow: none; border-radius: 2px; width: 3px; }
+
+/* controls */
+.btn { border-color: var(--edge); background: var(--card); font-weight: 500; box-shadow: none; } .btn-primary { font-weight: 700; border: 0; background: var(--p); color: var(--on); }
+.slip-actions .btn { border-radius: 10px; min-height: 48px; } .btn-link { text-decoration-color: var(--edge); } .budget-row .btn-link { border-color: var(--edge); }
+.amount-field, .quick-field, .cat-grid label, .key, .q-btn { box-shadow: none; } .amount-field { border-radius: 10px; border-color: var(--edge); } .quick-field { border-style: solid; border-radius: 10px; padding-left: 16px; } .q-btn, .q-lang { border-radius: 10px; } .amount-field .cur, .key { border-radius: 8px; }
+.seg, .view-seg, .kind-seg { border-radius: 10px; box-shadow: none; } .seg label, .seg::before, .view-seg button { border-radius: 8px; }
+.cat-grid label { background: var(--card); border-color: var(--line); } .cat-grid input:checked + label { background: var(--raise); color: var(--ink); border-color: var(--p); box-shadow: 0 0 0 1px var(--p); transform: none; } .cat-grid input:checked + label .cat-ar2 { color: inherit; } .cat-grid input:checked + label .cat-ic { transform: none; }
+.field input, .field select { border-radius: 10px; border-color: var(--edge); background-color: var(--field); } .field select option { background: var(--card); }
+.filter-chip { border-color: var(--edge); } .ledger { margin-top: 0; } .foot { padding: 18px; } .sync-line { background: none; border-color: transparent; box-shadow: none; padding-inline: 4px; } .ledger .sec-head { margin-bottom: 14px; } .stmt-end { margin-top: 14px; padding-top: 14px; } .ledger-empty::before { background-image: none; background-color: var(--raise); box-shadow: inset 0 0 0 1px var(--line-2); }
+.toast { border-radius: 10px; font-weight: 600; box-shadow: none; } .toast button { border-radius: 8px; }
+.fab { box-shadow: none; }
+.mini-form { border-color: var(--edge); box-shadow: none; } .mf-note { font-size: 13px !important; }
+
+.recap { background: var(--card); border-color: var(--edge); box-shadow: none; } .recap::backdrop { background: rgb(0 0 0 / .65); } .rc-card { min-height: 0; } .lock { background: var(--pg); }
+.row-ic, .cat-ic { background-color: var(--raise); } .cats .cat-ic, .cat-grid .cat-ic { box-shadow: none; }
+:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
+
+@media (min-width: 900px) {
+  :root { --dock-top: 16px; } html { scroll-padding-top: 16px; }
+  .top { position: static; margin-top: 0; padding-top: 8px; justify-content: flex-start; } .top::before { display: none; }
+  .app { padding-inline: 16px 16px; } .spread { gap: 12px !important; margin-top: 16px; }
+  .ledger .sec-head { position: static; margin: 0 0 14px; padding: 0; background: none; } .sum-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .slip-actions { margin: -14px -18px 0; padding: 18px 18px 16px; background: var(--card); }
+}
+@media (max-width: 899px) {
+  /* Pulse's own bar sits over the bottom of the page on a phone. */
+  .app { padding-bottom: calc(150px + env(safe-area-inset-bottom)); padding-inline: 12px; } .spread, .rail, .sum-grid { gap: 12px; }
+  .fab { bottom: calc(88px + env(safe-area-inset-bottom)) !important; } .toast { bottom: calc(148px + env(safe-area-inset-bottom)) !important; } .fab.off ~ .toast { bottom: auto !important; } .fab[hidden] ~ .toast { bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+  .btn, .btn-link, .key, .seg label, .view-seg button, .ml-btn, .q-btn, .fav > button, .fav-new, .filter-chip, .toast button { min-height: 44px !important; } .icon-btn, .icon-btn.sm, .q-btn { width: 44px; height: 44px; } .slip .field input, .slip .field select { height: 46px; }
+}
